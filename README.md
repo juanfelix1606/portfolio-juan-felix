@@ -5,7 +5,7 @@
 
 A portfolio and project playground for Juan Felix, a software developer based in Indonesia.
 
-**Live demo:** not yet deployed. **Screenshots:** not yet available.
+**Live demo:** `<your-deployment-url>` (not yet deployed). **Screenshots:** not yet available.
 
 ## Features
 
@@ -58,7 +58,24 @@ Open http://localhost:3000. The seed adds an `example` short link if it does not
 
 ## Deployment
 
-Import this repository into Vercel and use the default Next.js build settings. Create a persistent libSQL/Turso database, configure `DATABASE_URL`, `DATABASE_AUTH_TOKEN`, and `NEXT_PUBLIC_SITE_URL` in the Vercel project, then run `npm run db:migrate` against that database before using the shortener. Optionally add `GITHUB_TOKEN`. Local SQLite files are ephemeral on serverless deployments and are not a production database. No Vercel connection or deployment is included.
+Import this repository into Vercel and use the default Next.js build settings. No Vercel connection or deployment is included.
+
+### Production setup
+
+Configure these values in Vercel; keep secrets out of the repository and chat:
+
+- `NEXT_PUBLIC_SITE_URL`: the exact public HTTPS origin.
+- `DATABASE_URL` and, when required by the database, `DATABASE_AUTH_TOKEN`: a persistent libSQL/Turso database. Local SQLite is ephemeral on serverless deployments.
+- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`: both are needed for shared production rate limiting.
+- `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL`: all three are needed for contact delivery; the sender domain must be verified.
+- `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, and `AUTH_SECRET`: all three are needed only if GitHub sign-in is enabled.
+- `GITHUB_TOKEN`: optional, to increase GitHub API rate limits. `AUTH_TRUST_HOST` is only needed behind a trusted proxy that sanitizes forwarded headers.
+
+With the production database variables available in the terminal, apply migrations before using the shortener:
+
+```sh
+npm run db:migrate
+```
 
 The About page includes selected education, experience, and skills. No downloadable CV is published.
 
