@@ -1,0 +1,12 @@
+import { apiError } from "@/lib/api";
+import { getInsights, GitHubError, usernameSchema } from "@/lib/github/client";
+export async function GET(request: Request) {
+  const username = new URL(request.url).searchParams.get("user") || "juanfelix1606";
+  if (!usernameSchema.safeParse(username).success) return apiError("INVALID_INPUT", "Enter a valid GitHub username.", 400);
+  try { return Response.json(await getInsights(username)); }
+  catch (error) {
+    if (error instanceof GitHubError) return apiError(error.code, error.message, error.code === "NOT_FOUND" ? 404 : error.code === "RATE_LIMITED" ? 429 : 502);
+    console.error("GitHub insights failed", error);
+    return apiError("UPSTREAM", "Could not load GitHub data.", 502);
+  }
+}
