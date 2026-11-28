@@ -2,6 +2,7 @@
 import { beforeAll, afterAll, describe, expect, it, vi } from "vitest";
 import { migrate } from "drizzle-orm/libsql/migrator";
 import { eq } from "drizzle-orm";
+import { siteUrl } from "@/lib/site";
 
 const pending = vi.hoisted(() => [] as Promise<unknown>[]);
 const session = vi.hoisted(() => ({ userId: null as string | null }));
@@ -54,7 +55,7 @@ describe("shortener routes", () => {
   it("isolates owned links and protects deletion", async () => {
     session.userId = null;
     expect((await mine()).status).toBe(401);
-    expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: "http://localhost:3000" } }), params("owned"))).status).toBe(401);
+    expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: new URL(siteUrl).origin } }), params("owned"))).status).toBe(401);
     session.userId = "github:123";
     expect((await post({ targetUrl: "https://example.com", slug: "owned", userId: "github:999" }, "owner")).status).toBe(201);
     const [owned] = await db.select().from(links).where(eq(links.slug, "owned"));
@@ -63,11 +64,11 @@ describe("shortener routes", () => {
     expect((await (await mine()).json()).links.map((link: { slug: string }) => link.slug)).toEqual(["owned"]);
     session.userId = "github:999";
     expect((await (await mine()).json()).links).toEqual([]);
-    expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: "http://localhost:3000" } }), params("owned"))).status).toBe(404);
+    expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: new URL(siteUrl).origin } }), params("owned"))).status).toBe(404);
     session.userId = "github:123";
     expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: "https://evil.example" } }), params("owned"))).status).toBe(403);
     expect((await remove(new Request("http://localhost", { method: "DELETE" }), params("owned"))).status).toBe(403);
-    expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: "http://localhost:3000" } }), params("owned"))).status).toBe(204);
+    expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: new URL(siteUrl).origin } }), params("owned"))).status).toBe(204);
     expect(await db.select().from(clicks).where(eq(clicks.linkId, owned.id))).toHaveLength(0);
     session.userId = null;
   });
@@ -77,7 +78,7 @@ describe("shortener routes", () => {
     const [link] = await db.select().from(links).where(eq(links.slug, "anonymous"));
     expect(link.userId).toBeNull();
     session.userId = "github:123";
-    expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: "http://localhost:3000" } }), params("anonymous"))).status).toBe(404);
+    expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: new URL(siteUrl).origin } }), params("anonymous"))).status).toBe(404);
     session.userId = null;
   });
 });

@@ -1,7 +1,18 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { projects } from "@/data/projects";
 import { ProjectCard } from "@/components/project-card";
 import { ButtonLink, Section, Tag } from "@/components/ui";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Juan Felix | Developer",
+    description: "Portfolio and projects by Juan Felix, a software developer based in Indonesia.",
+    type: "website",
+    url: "/",
+  },
+};
 
 const skills = {
   Frontend: ["React", "Next.js", "TypeScript", "Tailwind CSS"],

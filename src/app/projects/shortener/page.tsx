@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
 import { ShortenerForm } from "@/components/shortener-form";
 import { Section } from "@/components/ui";
 import { AuthControls } from "@/components/auth-controls";
 import { currentUserId } from "@/lib/auth/session";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
-export const metadata: Metadata = { title: "URL Shortener", description: "Create short links and explore their click statistics." };
+export const metadata = pageMetadata("URL Shortener", "Create short links and explore their click statistics.", "/projects/shortener");
 export const dynamic = "force-dynamic";
 export default async function ShortenerPage() {
   const signedIn = Boolean(await currentUserId());

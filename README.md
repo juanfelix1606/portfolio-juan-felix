@@ -5,7 +5,7 @@
 
 A portfolio and project playground for Juan Felix, a software developer based in Indonesia.
 
-**Live demo:** `<your-deployment-url>` (not yet deployed). **Screenshots:** not yet available.
+**Live demo:** [portfolio-juan-felix.vercel.app](https://portfolio-juan-felix.vercel.app). **Screenshots:** not yet available.
 
 ## Features
 
@@ -37,7 +37,7 @@ Open http://localhost:3000. The seed adds an `example` short link if it does not
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public origin used for metadata, sitemap, and short links; defaults to `http://localhost:3000`. Set it to the real HTTPS origin in production. |
+| `NEXT_PUBLIC_SITE_URL` | Public origin used for metadata, sitemap, and short links; defaults to `https://portfolio-juan-felix.vercel.app`. Set it to `http://localhost:3000` for local development. |
 | `DATABASE_URL` | libSQL connection URL. Defaults to `file:local.db` for local development. |
 | `DATABASE_AUTH_TOKEN` | Authentication token for a remote libSQL/Turso database, if required. |
 | `GITHUB_TOKEN` | Optional server-only GitHub token to increase API rate limits. |
@@ -58,7 +58,7 @@ Open http://localhost:3000. The seed adds an `example` short link if it does not
 
 ## Deployment
 
-Import this repository into Vercel and use the default Next.js build settings. No Vercel connection or deployment is included.
+Import this repository into Vercel and use the default Next.js build settings.
 
 ### Production setup
 
@@ -87,7 +87,7 @@ To enable contact delivery, verify a sender domain in Resend, create an API key,
 
 ### Optional GitHub sign-in
 
-1. Register a GitHub OAuth app for each environment. Set its homepage to the site origin and its authorization callback URL to `https://YOUR-DOMAIN/api/auth/callback/github` (for local development, `http://localhost:3000/api/auth/callback/github`).
+1. Register a GitHub OAuth app for each environment. Set its homepage to the site origin and its production authorization callback URL to `https://portfolio-juan-felix.vercel.app/api/auth/callback/github` (for local development, `http://localhost:3000/api/auth/callback/github`).
 2. Set `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, and `AUTH_SECRET` in `.env.local` or the deployment's secret settings. Generate a unique `AUTH_SECRET` using `npm exec auth secret` or another cryptographically secure generator. Never commit these values.
 3. Set `NEXT_PUBLIC_SITE_URL` to the exact public origin; the delete endpoint checks it against the browser's `Origin` header. On a self-hosted trusted reverse proxy, set `AUTH_TRUST_HOST=true` only if that proxy sanitizes forwarded host headers. Vercel is detected by Auth.js.
 4. Apply migrations with `npm run db:migrate`, deploy, then test GitHub sign-in, creation, and deletion. Without all three OAuth variables, sign-in is disabled and anonymous creation continues. Existing anonymous links cannot be claimed or managed from the dashboard.
@@ -104,7 +104,7 @@ The development-only `drizzle-kit` dependency currently brings in an esbuild adv
 
 - Add an abuse reporting and retention policy.
 - Add link editing and configurable click-data retention.
-- Expand GitHub pagination and add a deployed demo and screenshots.
+- Expand GitHub pagination and add screenshots.
 
 ## Contributing
 

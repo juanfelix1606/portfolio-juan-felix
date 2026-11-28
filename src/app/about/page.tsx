@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { Section } from "@/components/ui";
 import { education, experience, skills } from "@/data/about";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "About", description: "About Juan Felix." };
+export const metadata = pageMetadata("About", "About Juan Felix.", "/about");
 
 export default function AboutPage() {
   return (
