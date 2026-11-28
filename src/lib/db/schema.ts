@@ -6,6 +6,7 @@ export const links = sqliteTable("links", {
   targetUrl: text("target_url").notNull(),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
   expiresAt: integer("expires_at", { mode: "timestamp_ms" }),
+  userId: text("user_id"),
 });
 export const clicks = sqliteTable("clicks", {
   id: integer("id").primaryKey({ autoIncrement: true }),

@@ -8,6 +8,13 @@
       "when": 1795863951667,
       "tag": "0000_white_frightful_four",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795865168479,
+      "tag": "0001_typical_chamber",
+      "breakpoints": true
     }
   ]
 }

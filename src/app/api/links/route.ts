@@ -3,6 +3,7 @@ import { apiError, readJson } from "@/lib/api";
 import { rateLimit } from "@/lib/rate-limit";
 import { siteUrl } from "@/lib/site";
 import { linkSchema } from "@/lib/validators/link";
+import { currentUserId } from "@/lib/auth/session";
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim().slice(0, 100) || "unknown";
@@ -12,7 +13,8 @@ export async function POST(request: Request) {
   const parsed = linkSchema.safeParse(body.value);
   if (!parsed.success) return Response.json({ error: { code: "INVALID_INPUT", message: "Please check your link details.", fields: parsed.error.flatten().fieldErrors } }, { status: 400 });
   try {
-    const link = await createLink(parsed.data);
+    const userId = await currentUserId();
+    const link = await createLink({ ...parsed.data, userId });
     return Response.json({ slug: link.slug, targetUrl: link.targetUrl, createdAt: link.createdAt.toISOString(), shortUrl: `${siteUrl}/s/${link.slug}` }, { status: 201 });
   } catch (error) {
     if (error instanceof Error && error.message === "SLUG_TAKEN") return apiError("SLUG_TAKEN", "This slug is already in use.", 409);

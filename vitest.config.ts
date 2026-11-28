@@ -3,5 +3,5 @@ import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
-  test: { environment: "jsdom", setupFiles: ["./vitest.setup.ts"], passWithNoTests: true },
+  test: { environment: "jsdom", setupFiles: ["./vitest.setup.ts"], passWithNoTests: true, server: { deps: { inline: ["next-auth"] } } },
 });

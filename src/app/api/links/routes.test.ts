@@ -4,13 +4,17 @@ import { migrate } from "drizzle-orm/libsql/migrator";
 import { eq } from "drizzle-orm";
 
 const pending = vi.hoisted(() => [] as Promise<unknown>[]);
+const session = vi.hoisted(() => ({ userId: null as string | null }));
 vi.mock("next/server", () => ({ after: (callback: () => Promise<void>) => { pending.push(callback()); } }));
+vi.mock("@/lib/auth/session", () => ({ currentUserId: async () => session.userId }));
 process.env.DATABASE_URL = "file::memory:";
 const { db, client } = await import("@/lib/db");
-const { links } = await import("@/lib/db/schema");
+const { links, clicks } = await import("@/lib/db/schema");
 const { POST } = await import("./route");
 const { GET: stats } = await import("./[slug]/stats/route");
 const { GET: redirect } = await import("../../s/[slug]/route");
+const { GET: mine } = await import("./mine/route");
+const { DELETE: remove } = await import("./[slug]/route");
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
 const post = (body: unknown, ip = "test") => POST(new Request("http://localhost/api/links", { method: "POST", headers: { "x-forwarded-for": ip }, body: JSON.stringify(body) }));
 beforeAll(async () => migrate(db, { migrationsFolder: "./drizzle" }));
@@ -46,5 +50,34 @@ describe("shortener routes", () => {
   it("rate limits requests per client", async () => {
     for (let i = 0; i < 10; i++) expect((await post({}, "limited")).status).toBe(400);
     expect((await post({}, "limited")).status).toBe(429);
+  });
+  it("isolates owned links and protects deletion", async () => {
+    session.userId = null;
+    expect((await mine()).status).toBe(401);
+    expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: "http://localhost:3000" } }), params("owned"))).status).toBe(401);
+    session.userId = "github:123";
+    expect((await post({ targetUrl: "https://example.com", slug: "owned", userId: "github:999" }, "owner")).status).toBe(201);
+    const [owned] = await db.select().from(links).where(eq(links.slug, "owned"));
+    expect(owned.userId).toBe("github:123");
+    await db.insert(clicks).values({ linkId: owned.id, clickedAt: new Date() });
+    expect((await (await mine()).json()).links.map((link: { slug: string }) => link.slug)).toEqual(["owned"]);
+    session.userId = "github:999";
+    expect((await (await mine()).json()).links).toEqual([]);
+    expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: "http://localhost:3000" } }), params("owned"))).status).toBe(404);
+    session.userId = "github:123";
+    expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: "https://evil.example" } }), params("owned"))).status).toBe(403);
+    expect((await remove(new Request("http://localhost", { method: "DELETE" }), params("owned"))).status).toBe(403);
+    expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: "http://localhost:3000" } }), params("owned"))).status).toBe(204);
+    expect(await db.select().from(clicks).where(eq(clicks.linkId, owned.id))).toHaveLength(0);
+    session.userId = null;
+  });
+  it("keeps anonymous links unowned and unavailable for deletion", async () => {
+    session.userId = null;
+    expect((await post({ targetUrl: "https://example.com", slug: "anonymous", userId: "github:123" }, "anonymous")).status).toBe(201);
+    const [link] = await db.select().from(links).where(eq(links.slug, "anonymous"));
+    expect(link.userId).toBeNull();
+    session.userId = "github:123";
+    expect((await remove(new Request("http://localhost", { method: "DELETE", headers: { origin: "http://localhost:3000" } }), params("anonymous"))).status).toBe(404);
+    session.userId = null;
   });
 });
