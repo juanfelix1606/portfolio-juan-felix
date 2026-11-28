@@ -59,7 +59,9 @@ Replace the CV placeholder and add verified contact details before publishing. T
 
 Short links intentionally redirect to external HTTP(S) destinations. The application does not fetch destination URLs server-side. Do not treat arbitrary short links as trusted. Click records include a timestamp, referrer hostname, user agent, and optional country; configure a retention policy and privacy notice before public deployment. The in-memory rate limit is a best-effort per-instance demonstration, not production abuse protection. Use a trusted proxy that sanitizes `x-forwarded-for` and a shared rate limiter before public deployment.
 
-GitHub OAuth and link ownership are not configured. Anonymous creation remains available; there is no account dashboard or deletion endpoint. An OAuth app, secure sessions, ownership enforcement, and authorization tests are required before enabling those features.
+GitHub OAuth and link ownership are not configured. Anonymous creation remains available; there is no account dashboard or deletion endpoint. To add them, register a GitHub OAuth app with the deployed origin and an appropriate callback URL, store its client ID, client secret, and a session secret in server-only environment variables, and implement secure sessions, ownership enforcement, and authorization tests. No credentials are included here.
+
+The development-only `drizzle-kit` dependency currently brings in an esbuild advisory (GHSA-67mh-4wv8-2f99); `npm audit --omit=dev` reports no production vulnerabilities. Avoid exposing development servers to untrusted networks and update the tooling when a compatible fix is available.
 
 ## Roadmap
 

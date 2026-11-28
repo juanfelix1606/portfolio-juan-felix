@@ -22,7 +22,7 @@ async function github(path: string, allowEmpty = false): Promise<unknown> {
 export async function getInsights(username: string) {
   const user = userSchema.parse(await github(`/users/${encodeURIComponent(username)}`));
   const rawRepos = z.array(repoSchema).parse(await github(`/users/${encodeURIComponent(user.login)}/repos?per_page=20&sort=updated`));
-  const since = new Date(Date.now() - 26 * 7 * 86400000).toISOString();
+  const since = new Date(Math.floor(Date.now() / 3600000) * 3600000 - 26 * 7 * 86400000).toISOString();
   const details = await Promise.all(rawRepos.map(async (repo) => {
     const path = `/repos/${encodeURIComponent(user.login)}/${encodeURIComponent(repo.name)}`;
     const [languages, rawCommits] = await Promise.all([

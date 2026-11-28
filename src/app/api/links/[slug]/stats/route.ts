@@ -13,9 +13,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     const now = new Date();
     const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 13));
     const [total] = await db.select({ count: sql<number>`count(*)` }).from(clicks).where(eq(clicks.linkId, link.id));
-    const recent = await db.select({ clickedAt: clicks.clickedAt }).from(clicks).where(and(eq(clicks.linkId, link.id), gte(clicks.clickedAt, start)));
-    const counts = new Map<string, number>();
-    for (const click of recent) { const day = click.clickedAt.toISOString().slice(0, 10); counts.set(day, (counts.get(day) ?? 0) + 1); }
+    const dayExpression = sql<string>`strftime('%Y-%m-%d', ${clicks.clickedAt} / 1000, 'unixepoch')`;
+    const recent = await db.select({ day: dayExpression, count: sql<number>`count(*)` }).from(clicks).where(and(eq(clicks.linkId, link.id), gte(clicks.clickedAt, start))).groupBy(dayExpression);
+    const counts = new Map(recent.map((item) => [item.day, item.count]));
     const daily = Array.from({ length: 14 }, (_, index) => {
       const date = new Date(start.getTime() + index * 86400000).toISOString().slice(0, 10);
       return { date, clicks: counts.get(date) ?? 0 };

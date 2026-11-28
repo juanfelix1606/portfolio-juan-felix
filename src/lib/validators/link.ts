@@ -7,7 +7,7 @@ export const linkSchema = z.object({
   targetUrl: z.string().trim().max(2048).url("Enter a valid URL").refine((value) => {
     try {
       const url = new URL(value);
-      return (url.protocol === "http:" || url.protocol === "https:") && !url.username && !url.password && url.hostname !== new URL(siteUrl).hostname;
+      return (url.protocol === "http:" || url.protocol === "https:") && !url.username && !url.password && url.hostname.replace(/\.$/, "") !== new URL(siteUrl).hostname.replace(/\.$/, "");
     } catch { return false; }
   }, "Use an HTTP(S) URL outside this site"),
   slug: slugSchema.optional(),

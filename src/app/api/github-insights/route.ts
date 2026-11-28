@@ -1,7 +1,10 @@
 import { apiError } from "@/lib/api";
 import { getInsights, GitHubError } from "@/lib/github/client";
 import { usernameSchema } from "@/lib/github/username";
+import { rateLimit } from "@/lib/rate-limit";
 export async function GET(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim().slice(0, 100) || "unknown";
+  if (!rateLimit(`github:${ip}`, 10)) return apiError("RATE_LIMITED", "Too many requests. Try again later.", 429);
   const username = new URL(request.url).searchParams.get("user") || "juanfelix1606";
   if (!usernameSchema.safeParse(username).success) return apiError("INVALID_INPUT", "Enter a valid GitHub username.", 400);
   try { return Response.json(await getInsights(username)); }

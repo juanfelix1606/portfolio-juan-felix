@@ -20,7 +20,7 @@ export function ShortenerStats({ slug }: { slug: string }) {
     <div className="card"><h2>Total clicks</h2><p className="stat">{data.total}</p><p className="muted">Destination: {data.targetUrl}</p></div>
     <h2>Clicks in the last 14 days</h2>
     {data.total === 0 && <p>No clicks recorded yet.</p>}
-    <div className="chart" aria-hidden="true"><ResponsiveContainer width="100%" height="100%"><LineChart data={data.daily}><CartesianGrid stroke="var(--border)" /><XAxis dataKey="date" tickFormatter={(value: string) => value.slice(5)} /><YAxis allowDecimals={false} /><Tooltip /><Line type="monotone" dataKey="clicks" stroke="#0f766e" strokeWidth={2} /></LineChart></ResponsiveContainer></div>
+    <div className="chart" aria-hidden="true"><ResponsiveContainer width="100%" height="100%"><LineChart data={data.daily}><CartesianGrid stroke="var(--border)" /><XAxis dataKey="date" tickFormatter={(value: string) => value.slice(5)} /><YAxis allowDecimals={false} /><Tooltip /><Line type="monotone" dataKey="clicks" stroke="var(--accent)" strokeWidth={2} /></LineChart></ResponsiveContainer></div>
     <details><summary>Daily click data</summary><ul>{data.daily.map((day) => <li key={day.date}>{day.date}: {day.clicks}</li>)}</ul></details>
     <h2>Top referrers</h2>{data.referrers.length ? <table><thead><tr><th>Referrer</th><th>Clicks</th></tr></thead><tbody>{data.referrers.map((row) => <tr key={row.referrer}><td>{row.referrer}</td><td>{row.count}</td></tr>)}</tbody></table> : <p>No referrers yet.</p>}
   </>;
