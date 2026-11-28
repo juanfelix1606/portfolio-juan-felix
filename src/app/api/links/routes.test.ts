@@ -39,6 +39,10 @@ describe("shortener routes", () => {
     await db.update(links).set({ expiresAt: new Date(0) }).where(eq(links.slug, "hello"));
     expect((await redirect(new Request("http://localhost"), params("hello"))).status).toBe(410);
   });
+  it("does not redirect to an unsafe stored destination", async () => {
+    await db.insert(links).values({ slug: "unsafe", targetUrl: "javascript:alert(1)", createdAt: new Date() });
+    expect((await redirect(new Request("http://localhost"), params("unsafe"))).status).toBe(400);
+  });
   it("rate limits requests per client", async () => {
     for (let i = 0; i < 10; i++) expect((await post({}, "limited")).status).toBe(400);
     expect((await post({}, "limited")).status).toBe(429);
