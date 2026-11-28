@@ -1,0 +1,8 @@
+import { contactSchema } from "@/lib/contact";
+export async function POST(request: Request) {
+  let body: unknown;
+  try { body = await request.json(); } catch { return Response.json({ error: "Invalid JSON" }, { status: 400 }); }
+  const result = contactSchema.safeParse(body);
+  if (!result.success) return Response.json({ error: "Please check your details." }, { status: 400 });
+  return Response.json({ success: true, message: "Validated only; this demo does not send messages." });
+}
