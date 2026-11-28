@@ -83,3 +83,10 @@ h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
 .dark .error { color: #fda29b; }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .section { animation: none; } }
+.recent-list { padding-left: 1.25rem; overflow-wrap: anywhere; }
+.recent-list li { margin-block: .75rem; }
+.chart { height: 18rem; width: 100%; margin-block: 1.5rem; }
+.stat { font-size: 3rem; font-weight: 750; margin: 0; color: var(--accent); }
+.skeleton { padding: 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; }
+table { border-collapse: collapse; width: 100%; text-align: left; }
+th, td { padding: .75rem; border-bottom: 1px solid var(--border); }
