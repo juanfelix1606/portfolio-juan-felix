@@ -1,7 +1,9 @@
 import { migrate } from "drizzle-orm/libsql/migrator";
-import { client, db } from "../src/lib/db";
+import { loadEnvConfig } from "@next/env";
 
 async function main() {
+  loadEnvConfig(process.cwd());
+  const { client, db } = await import("../src/lib/db");
   await migrate(db, { migrationsFolder: "./drizzle" });
   client.close();
 }
