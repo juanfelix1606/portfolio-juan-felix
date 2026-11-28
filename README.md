@@ -5,7 +5,7 @@
 
 A portfolio and project playground for Juan Felix, a software developer based in Indonesia.
 
-**Live demo:** not yet deployed. **Screenshots:** placeholders; add screenshots after deployment.
+**Live demo:** not yet deployed. **Screenshots:** not yet available.
 
 ## Features
 
@@ -60,7 +60,7 @@ Open http://localhost:3000. The seed adds an `example` short link if it does not
 
 Import this repository into Vercel and use the default Next.js build settings. Create a persistent libSQL/Turso database, configure `DATABASE_URL`, `DATABASE_AUTH_TOKEN`, and `NEXT_PUBLIC_SITE_URL` in the Vercel project, then run `npm run db:migrate` against that database before using the shortener. Optionally add `GITHUB_TOKEN`. Local SQLite files are ephemeral on serverless deployments and are not a production database. No Vercel connection or deployment is included.
 
-Replace the CV placeholder and add verified contact details before publishing. The LinkedIn and email entries are placeholders.
+The About page includes selected education, experience, and skills. No downloadable CV is published.
 
 To enable contact delivery, verify a sender domain in Resend, create an API key, and set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` in the deployment. Without these values, submissions return an unavailable message rather than pretending to send. Test delivery and reply-to after deployment.
 
@@ -81,7 +81,6 @@ The development-only `drizzle-kit` dependency currently brings in an esbuild adv
 
 ## Roadmap
 
-- Add verified personal details.
 - Add an abuse reporting and retention policy.
 - Add link editing and configurable click-data retention.
 - Expand GitHub pagination and add a deployed demo and screenshots.

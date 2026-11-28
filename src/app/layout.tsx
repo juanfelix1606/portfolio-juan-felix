@@ -30,8 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p>© Juan Felix. Built with care in Indonesia.</p>
             <div className="footer-links">
               <a href="https://github.com/juanfelix1606">GitHub</a>
-              <span>LinkedIn · coming soon</span>
-              <span>Email · coming soon</span>
+              <a href="https://www.linkedin.com/in/juan-felix-b4322841b/" target="_blank" rel="noreferrer">LinkedIn</a>
             </div>
           </div>
         </footer>
