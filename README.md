@@ -71,7 +71,11 @@ Configure these values in Vercel; keep secrets out of the repository and chat:
 - `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, and `AUTH_SECRET`: all three are needed only if GitHub sign-in is enabled.
 - `GITHUB_TOKEN`: optional, to increase GitHub API rate limits. `AUTH_TRUST_HOST` is only needed behind a trusted proxy that sanitizes forwarded headers.
 
-With the production database variables available in the terminal, apply migrations before using the shortener:
+Vercel uses the `vercel-build` script for Production deployments. It requires a remote `DATABASE_URL` and `DATABASE_AUTH_TOKEN`, runs `npm run db:migrate`, and then runs the production build. If the migration fails, the build stops. Drizzle records applied migrations so sequential builds skip completed migrations. Other Vercel environments, including Preview, build without running migrations; give previews a separate database and configure it independently rather than pointing preview deployments at the production database.
+
+Do not run overlapping Production builds against the same database: the migration runner does not acquire a deployment-wide lock, so concurrent builds can race while applying a new migration. Serialize Production deployments. Keep schema changes backward-compatible with the currently deployed application, since migrations complete before the new build is deployed and are not rolled back if a later build step fails.
+
+For local development, apply migrations manually before using the shortener:
 
 ```sh
 npm run db:migrate
