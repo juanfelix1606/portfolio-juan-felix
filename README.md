@@ -9,7 +9,7 @@ A portfolio and project playground for Juan Felix, a software developer based in
 
 ## Features
 
-- Responsive portfolio with light and dark themes, project filters, accessible navigation, and a contact validation demo. The form does **not** send or store messages.
+- Responsive portfolio with light and dark themes, project filters, accessible navigation, and a contact form delivered through Resend when configured.
 - URL shortener with optional custom slugs and expiry, anonymous creation, click statistics, browser-local recent links, and optional GitHub sign-in for managing owned links.
 - GitHub Insights dashboard for public accounts with language, repository, and sampled commit visualizations.
 
@@ -42,6 +42,9 @@ Open http://localhost:3000. The seed adds an `example` short link if it does not
 | `DATABASE_AUTH_TOKEN` | Authentication token for a remote libSQL/Turso database, if required. |
 | `GITHUB_TOKEN` | Optional server-only GitHub token to increase API rate limits. |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Optional Upstash Redis REST credentials for shared sliding-window rate limiting. |
+| `RESEND_API_KEY` | Server-only Resend API key for contact delivery. |
+| `CONTACT_TO_EMAIL` | Recipient address for contact messages. |
+| `CONTACT_FROM_EMAIL` | Sender address from a domain verified with Resend. |
 | `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` | GitHub OAuth app credentials; optional together with `AUTH_SECRET`. |
 | `AUTH_SECRET` | Server-only random secret of at least 32 characters for encrypted Auth.js sessions. |
 | `AUTH_TRUST_HOST` | Set to `true` only when running behind a trusted proxy that sanitizes forwarded headers. Auth.js detects supported hosts such as Vercel. |
@@ -59,6 +62,8 @@ Import this repository into Vercel and use the default Next.js build settings. C
 
 Replace the CV placeholder and add verified contact details before publishing. The LinkedIn and email entries are placeholders.
 
+To enable contact delivery, verify a sender domain in Resend, create an API key, and set `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` in the deployment. Without these values, submissions return an unavailable message rather than pretending to send. Test delivery and reply-to after deployment.
+
 ### Optional GitHub sign-in
 
 1. Register a GitHub OAuth app for each environment. Set its homepage to the site origin and its authorization callback URL to `https://YOUR-DOMAIN/api/auth/callback/github` (for local development, `http://localhost:3000/api/auth/callback/github`).
@@ -68,7 +73,7 @@ Replace the CV placeholder and add verified contact details before publishing. T
 
 ## Security and privacy
 
-Short links intentionally redirect to external HTTP(S) destinations. The application does not fetch destination URLs server-side. Do not treat arbitrary short links as trusted. Click records include a timestamp, referrer hostname, user agent, and optional country; configure a retention policy and privacy notice before public deployment. Configure both Upstash variables for shared sliding-window rate limits. With neither variable, the fixed-window in-memory fallback is per-instance only and unsuitable for production; partial configuration or a Redis failure returns a service error rather than bypassing limits. Use a trusted proxy that sanitizes `x-forwarded-for`.
+Short links intentionally redirect to external HTTP(S) destinations. The application does not fetch destination URLs server-side. Do not treat arbitrary short links as trusted. Click records include a timestamp, referrer hostname, user agent, and optional country; configure a retention policy and privacy notice before public deployment. Contact messages are sent to the configured recipient through Resend; establish a privacy notice and retention policy before public use. Configure both Upstash variables for shared sliding-window rate limits. With neither variable, the fixed-window in-memory fallback is per-instance only and unsuitable for production; partial configuration or a Redis failure returns a service error rather than bypassing limits. Use a trusted proxy that sanitizes `x-forwarded-for`.
 
 GitHub OAuth is optional and requires deployment configuration; no credentials are included. Auth.js uses encrypted JWT sessions, and only the owner can list or delete an owned link. Statistics and redirects remain public. Deleting a link also deletes its click history. Anonymous links have no owner and cannot be deleted from the dashboard.
 
@@ -76,7 +81,7 @@ The development-only `drizzle-kit` dependency currently brings in an esbuild adv
 
 ## Roadmap
 
-- Add a real contact delivery service and verified personal details.
+- Add verified personal details.
 - Add an abuse reporting and retention policy.
 - Add link editing and configurable click-data retention.
 - Expand GitHub pagination and add a deployed demo and screenshots.

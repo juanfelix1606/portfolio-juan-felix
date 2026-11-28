@@ -104,3 +104,4 @@ th, td { padding: .75rem; border-bottom: 1px solid var(--border); }
 .table-controls input, .table-controls select { padding: .5rem; background: var(--surface); color: var(--foreground); border: 1px solid var(--border); border-radius: .4rem; }
 .table-scroll { overflow-x: auto; }
 .break-text { overflow-wrap: anywhere; min-width: 12rem; }
+.honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
