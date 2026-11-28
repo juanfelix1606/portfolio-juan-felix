@@ -41,6 +41,7 @@ Open http://localhost:3000. The seed adds an `example` short link if it does not
 | `DATABASE_URL` | libSQL connection URL. Defaults to `file:local.db` for local development. |
 | `DATABASE_AUTH_TOKEN` | Authentication token for a remote libSQL/Turso database, if required. |
 | `GITHUB_TOKEN` | Optional server-only GitHub token to increase API rate limits. |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Optional Upstash Redis REST credentials for shared sliding-window rate limiting. |
 | `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` | GitHub OAuth app credentials; optional together with `AUTH_SECRET`. |
 | `AUTH_SECRET` | Server-only random secret of at least 32 characters for encrypted Auth.js sessions. |
 | `AUTH_TRUST_HOST` | Set to `true` only when running behind a trusted proxy that sanitizes forwarded headers. Auth.js detects supported hosts such as Vercel. |
@@ -67,7 +68,7 @@ Replace the CV placeholder and add verified contact details before publishing. T
 
 ## Security and privacy
 
-Short links intentionally redirect to external HTTP(S) destinations. The application does not fetch destination URLs server-side. Do not treat arbitrary short links as trusted. Click records include a timestamp, referrer hostname, user agent, and optional country; configure a retention policy and privacy notice before public deployment. The in-memory rate limit is a best-effort per-instance demonstration, not production abuse protection. Use a trusted proxy that sanitizes `x-forwarded-for` and a shared rate limiter before public deployment.
+Short links intentionally redirect to external HTTP(S) destinations. The application does not fetch destination URLs server-side. Do not treat arbitrary short links as trusted. Click records include a timestamp, referrer hostname, user agent, and optional country; configure a retention policy and privacy notice before public deployment. Configure both Upstash variables for shared sliding-window rate limits. With neither variable, the fixed-window in-memory fallback is per-instance only and unsuitable for production; partial configuration or a Redis failure returns a service error rather than bypassing limits. Use a trusted proxy that sanitizes `x-forwarded-for`.
 
 GitHub OAuth is optional and requires deployment configuration; no credentials are included. Auth.js uses encrypted JWT sessions, and only the owner can list or delete an owned link. Statistics and redirects remain public. Deleting a link also deletes its click history. Anonymous links have no owner and cannot be deleted from the dashboard.
 
@@ -76,7 +77,7 @@ The development-only `drizzle-kit` dependency currently brings in an esbuild adv
 ## Roadmap
 
 - Add a real contact delivery service and verified personal details.
-- Add persistent shared rate limiting and an abuse reporting/retention policy.
+- Add an abuse reporting and retention policy.
 - Add link editing and configurable click-data retention.
 - Expand GitHub pagination and add a deployed demo and screenshots.
 
