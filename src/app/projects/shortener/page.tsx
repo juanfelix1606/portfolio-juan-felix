@@ -4,7 +4,7 @@ import { Section } from "@/components/ui";
 import { AuthControls } from "@/components/auth-controls";
 import { currentUserId } from "@/lib/auth/session";
 import Link from "next/link";
-export const metadata: Metadata = { title: "URL Shortener" };
+export const metadata: Metadata = { title: "URL Shortener", description: "Create short links and explore their click statistics." };
 export const dynamic = "force-dynamic";
 export default async function ShortenerPage() {
   const signedIn = Boolean(await currentUserId());
