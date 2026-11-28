@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { activityByHour, commitsByWeek, languageDistribution, longestStreak, reposByYear, starsByRepo } from "./analytics";
 import { commits, repos } from "./__fixtures__/analytics";
-import { usernameSchema } from "./client";
+import { usernameSchema } from "./username";
 describe("GitHub analytics", () => {
   it("aggregates language bytes", () => expect(languageDistribution(repos)).toEqual([{ name: "TypeScript", value: 150 }, { name: "CSS", value: 50 }]));
   it("groups repositories by year", () => expect(reposByYear(repos)).toEqual([{ year: "2024", count: 1 }, { year: "2025", count: 1 }]));

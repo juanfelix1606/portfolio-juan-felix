@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { analyze, type Repo } from "./analytics";
 
-export const usernameSchema = z.string().min(1).max(39).regex(/^[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*$/, "Enter a valid GitHub username");
 const repoSchema = z.object({ name: z.string(), html_url: z.string().url(), language: z.string().nullable(), stargazers_count: z.number(), created_at: z.string(), updated_at: z.string() });
 const userSchema = z.object({ login: z.string(), public_repos: z.number() });
 const commitsSchema = z.array(z.object({ commit: z.object({ author: z.object({ date: z.string().nullable() }).nullable() }) }));

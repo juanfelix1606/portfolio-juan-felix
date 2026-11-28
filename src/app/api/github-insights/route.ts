@@ -1,5 +1,6 @@
 import { apiError } from "@/lib/api";
-import { getInsights, GitHubError, usernameSchema } from "@/lib/github/client";
+import { getInsights, GitHubError } from "@/lib/github/client";
+import { usernameSchema } from "@/lib/github/username";
 export async function GET(request: Request) {
   const username = new URL(request.url).searchParams.get("user") || "juanfelix1606";
   if (!usernameSchema.safeParse(username).success) return apiError("INVALID_INPUT", "Enter a valid GitHub username.", 400);
