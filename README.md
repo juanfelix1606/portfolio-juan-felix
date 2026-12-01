@@ -13,7 +13,9 @@ A portfolio and project playground for Juan Felix, a software developer based in
 
 ![Projects page](docs/screenshots/projects.png)
 
-Planned image paths (images not yet added): `docs/screenshots/shortener.png` and `docs/screenshots/github-insights.png`.
+![Shortener statistics](docs/screenshots/shortener.png)
+
+<!-- TODO: Add a My links dashboard screenshot after checking it contains no private data. -->
 
 ## Features
 
