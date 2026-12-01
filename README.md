@@ -5,11 +5,15 @@
 
 A portfolio and project playground for Juan Felix, a software developer based in Indonesia.
 
-**Live demo:** [portfolio-juan-felix.vercel.app](https://portfolio-juan-felix.vercel.app). **Screenshots:** not yet available.
+**Live demo:** [portfolio-juan-felix.vercel.app](https://portfolio-juan-felix.vercel.app).
 
 ## Screenshots
 
-Planned image paths (images not yet added): `docs/screenshots/home.png`, `docs/screenshots/shortener.png`, and `docs/screenshots/github-insights.png`.
+![Home page](docs/screenshots/home.png)
+
+![Projects page](docs/screenshots/projects.png)
+
+Planned image paths (images not yet added): `docs/screenshots/shortener.png` and `docs/screenshots/github-insights.png`.
 
 ## Features
 
