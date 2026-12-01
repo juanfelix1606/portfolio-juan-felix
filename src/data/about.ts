@@ -9,16 +9,6 @@ export const education = [
     period: "2019–2022",
     qualification: "Computer and Network Engineering",
   },
-  {
-    institution: "SMP Hang Tuah 1 Medan",
-    period: "2016–2019",
-    qualification: "Junior high school",
-  },
-  {
-    institution: "SD Swasta Nasrani HKBP Belawan",
-    period: "2010–2016",
-    qualification: "Elementary school",
-  },
 ];
 
 export const experience = [
@@ -49,11 +39,11 @@ export const experience = [
 export const skills = [
   {
     category: "Full-stack web development",
-    details: "React, TypeScript, Vite, Tailwind CSS, Node.js (Express), Prisma, and PostgreSQL",
+    details: "Next.js, React, TypeScript, Tailwind CSS, Node.js (Express), Drizzle ORM, Turso, Prisma, PostgreSQL, Auth.js, and Zod",
   },
   {
     category: "Testing and automation",
-    details: "Vitest, Supertest, Playwright, Docker, and GitHub Actions",
+    details: "Vitest, Supertest, Playwright, Docker, GitHub Actions, and Vercel",
   },
   {
     category: "Tax data processing",
@@ -69,6 +59,6 @@ export const skills = [
   },
   {
     category: "English",
-    details: "General English – Basic (Intermediate level)",
+    details: "English: Intermediate (reading and writing technical documentation)",
   },
 ];

@@ -10,8 +10,11 @@ export default function AboutPage() {
       <p className="eyebrow">A little about me</p>
       <h1>About</h1>
       <p className="lead">
-        I&apos;m Juan Felix, a software developer based in Indonesia. My experience spans full-stack web development,
-        finance and accounting operations, and computer repair and networking.
+        I&apos;m Juan Felix, a software developer based in Indonesia and an Informatics student at Universitas Potensi Utama.
+        My background is a mix of full-stack web development, finance and accounting operations, and computer networking,
+        which taught me to care about accurate data, reliable systems, and the people who depend on both. I like taking a
+        project from idea to production, and this portfolio is an example: a Next.js app with a URL shortener and a GitHub
+        Insights dashboard, both live. I&apos;m open to internships and junior full-stack roles.
       </p>
       <div className="actions">
         <a className="button" href="https://www.linkedin.com/in/juan-felix-b4322841b/" target="_blank" rel="noreferrer">LinkedIn</a>
