@@ -42,4 +42,5 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+.tsbuildinfo-typecheck
 next-env.d.ts
