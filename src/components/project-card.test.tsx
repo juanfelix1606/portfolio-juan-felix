@@ -14,7 +14,7 @@ describe("ProjectCard", () => {
       featured: true,
     }} />);
 
-    expect(screen.getByRole("link", { name: "Explore Portfolio" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "Explore project: Portfolio" })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: "Portfolio source code" })).toHaveAttribute("href", "https://github.com/juanfelix1606/portfolio-juan-felix");
   });
 });
