@@ -7,6 +7,10 @@ A portfolio and project playground for Juan Felix, a software developer based in
 
 **Live demo:** [portfolio-juan-felix.vercel.app](https://portfolio-juan-felix.vercel.app). **Screenshots:** not yet available.
 
+## Screenshots
+
+Planned image paths (images not yet added): `docs/screenshots/home.png`, `docs/screenshots/shortener.png`, and `docs/screenshots/github-insights.png`.
+
 ## Features
 
 - Responsive portfolio with light and dark themes, project filters, accessible navigation, and a contact form delivered through Resend when configured.
@@ -50,6 +54,16 @@ Open http://localhost:3000. The seed adds an `example` short link if it does not
 | `AUTH_TRUST_HOST` | Set to `true` only when running behind a trusted proxy that sanitizes forwarded headers. Auth.js detects supported hosts such as Vercel. |
 
 `npm run db:generate` creates a migration after schema changes; `npm run db:migrate` applies migrations and `npm run db:seed` adds sample data. `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` run the checks. `npm start` starts the production build.
+
+The standalone typecheck excludes Next.js-generated route types so it can run without or alongside a build; `npm run build` also checks the generated route types.
+
+## What I learned / technical decisions
+
+- Next.js App Router keeps public page rendering and API endpoints together, with client components for interactive features.
+- Drizzle with libSQL enables local SQLite development and a persistent Turso database in production; migrations are tracked separately.
+- Upstash provides shared rate limiting across serverless instances, unlike the local in-memory fallback.
+- Auth.js offers optional GitHub sign-in while preserving anonymous short-link creation.
+- Vitest and Testing Library exercise validation, routes, data transformations, and interactive components; lint, typecheck, and production builds complement the tests.
 
 ## Architecture and data flows
 
@@ -97,6 +111,8 @@ To enable contact delivery, verify a sender domain in Resend, create an API key,
 Short links intentionally redirect to external HTTP(S) destinations. The application does not fetch destination URLs server-side. Do not treat arbitrary short links as trusted. Click records include a timestamp, referrer hostname, user agent, and optional country; configure a retention policy and privacy notice before public deployment. Contact messages are sent to the configured recipient through Resend; establish a privacy notice and retention policy before public use. Configure both Upstash variables for shared sliding-window rate limits. With neither variable, the fixed-window in-memory fallback is per-instance only and unsuitable for production; partial configuration or a Redis failure returns a service error rather than bypassing limits. Use a trusted proxy that sanitizes `x-forwarded-for`.
 
 GitHub OAuth is optional and requires deployment configuration; no credentials are included. Auth.js uses encrypted JWT sessions, and only the owner can list or delete an owned link. Statistics and redirects remain public. Deleting a link also deletes its click history. Anonymous links have no owner and cannot be deleted from the dashboard.
+
+The stricter Content Security Policy is report-only; the existing limited policy remains enforced. After deployment, open browser developer tools and inspect Console CSP report-only violations while exercising navigation, theme switching, charts, short links, contact, and GitHub sign-in. There is no reporting endpoint configured, so reports are not collected centrally. Resolve legitimate violations (including Next.js inline scripts/styles, which may require nonces and dynamic rendering) before considering enforcement; do not blindly copy violation URLs containing user data.
 
 The development-only `drizzle-kit` dependency currently brings in an esbuild advisory (GHSA-67mh-4wv8-2f99); `npm audit --omit=dev` reports no production vulnerabilities. Avoid exposing development servers to untrusted networks and update the tooling when a compatible fix is available.
 
